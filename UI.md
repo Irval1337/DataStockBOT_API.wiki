@@ -80,6 +80,23 @@ BunifuDropdown | combobox | Экземпляр ComboBox'а
 selectedIndex = UI:GetComboBoxSelectedIndex(combobox1)
 ```
 ---
+### _BunifuTextBox_ TextBox(text, text_size, width, height, location_x, location_y, rounding, panel)
+Тип | Аргумент | Описание
+--- | --- | --- 
+string | text | Отображаемый стандартный текст
+float | text_size | Размер шрифта текста
+int | width | Ширина
+int | height | Высота
+int | location_x | Позиция по оси X
+int | location_y | Позиция по оси Y
+int | rounding | Закругление углов
+Panel | panel | Родительский контейнер
+
+Создает на инициализированной вкладке скрипта новый TextBox с указанным стандартным текстом.
+```lua
+textbox1 = UI:TextBox('Пример текста', 14.0, 50, 150, 100, 50, 35, panel1)
+```
+---
 (*) - Button требует при вызове аргумент `type`, обозначающий подтип элемента. type может принимать одно из следующих значений:
 * filled_(1-3)
 * thin_(1-2)
