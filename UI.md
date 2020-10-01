@@ -148,6 +148,20 @@ Panel | panel | Родительский контейнер
 picturebox1 = UI:PictureBox(50, 50, true, 45, 100, 50, 'https://mysite.com/images/sample.jpg', panel1)
 ```
 ---
+### _Panel_ Panel(width, height, location_x, location_y, rounding)
+Тип | Аргумент | Описание
+--- | --- | --- 
+int | width | Ширина
+int | height | Высота
+int | location_x | Позиция по оси X
+int | location_y | Позиция по оси Y
+int | rounding | Закругление углов
+
+Создает на инициализированной вкладке скрипта новую Panel.
+```lua
+picturebox1 = UI:Panel(150, 300, 100, 50, 20)
+```
+---
 (*) - Button требует при вызове аргумент `type`, обозначающий подтип элемента. type может принимать одно из следующих значений:
 * filled_(1-3)
 * thin_(1-2)
