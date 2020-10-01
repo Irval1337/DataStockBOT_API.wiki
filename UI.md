@@ -1,0 +1,85 @@
+## Доступные методы для управления пользовательским интерфейсом LUA.
+
+### _void_ Initialize()
+Инициализирует новую вкладку с вашим скриптом у загрузившего LUA пользователя.
+```lua
+UI:Initialize()
+```
+---
+### _Label_ Label(text, size, location_x, location_y, panel)
+Тип | Аргумент | Описание
+--- | --- | --- 
+string | text | Отображаемый текст
+float | size | Размер шрифта текста
+int | location_x | Позиция по оси X
+int | location_y | Позиция по оси Y
+Panel | panel | Родительский контейнер
+
+Создает на инициализированной вкладке скрипта новый текстовый элемент.
+```lua
+label1 = UI:Label('Пример текста', 14.0, 100, 50, panel1)
+```
+---
+### _BunifuButton_ Button(text, width, height, location_x, location_y, type, text_size, panel)
+Тип | Аргумент | Описание
+--- | --- | --- 
+string | text | Отображаемый текст
+int | width | Ширина
+int | height | Высота
+int | location_x | Позиция по оси X
+int | location_y | Позиция по оси Y
+string | type | Подтип кнопки (*)
+float | text_size | Размер шрифта текста
+Panel | panel | Родительский контейнер
+
+Создает на инициализированной вкладке скрипта новую кнопку с указанным подтипом.
+```lua
+button1 = UI:Button('Пример текста', 50, 150, 100, 50, 'thin_2', 14.0, panel1)
+```
+---
+### _void_ AddOnClick(button, func)
+Тип | Аргумент | Описание
+--- | --- | --- 
+BunifuButton | button | Экземпляр кнопки
+function | func | Событие при нажатии
+
+Задает событие OnClick для существующей кнопки.
+```lua
+function onClick()
+	someMethod()
+end
+UI:AddOnClick(button1, onClick)
+```
+---
+### _BunifuDropdown_ ComboBox(text, text_size, width, height, location_x, location_y, rounding, array, panel)
+Тип | Аргумент | Описание
+--- | --- | --- 
+string | text | Отображаемый текст
+float | text_size | Размер шрифта текста
+int | width | Ширина
+int | height | Высота
+int | location_x | Позиция по оси X
+int | location_y | Позиция по оси Y
+int | rounding | Закругление углов
+table | array | Массив элементов ComboBox'a
+Panel | panel | Родительский контейнер
+
+Создает на инициализированной вкладке скрипта новый ComboBox с указанным массивом элементов.
+```lua
+cb_items = {"a1", "b2", "c3"}
+combobox1 = UI:ComboBox('Пример текста', 14.0, 50, 150, 100, 50, 35, cb_items, panel1)
+```
+---
+### _int_ GetComboBoxSelectedIndex(combobox)
+Тип | Аргумент | Описание
+--- | --- | --- 
+BunifuDropdown | combobox | Экземпляр ComboBox'а
+---
+Возвращает номер по порядку текущего выбранного элемента в уже существующем ComboBox'е (начиная с 0).
+```lua
+selectedIndex = UI:GetComboBoxSelectedIndex(combobox1)
+```
+---
+(*) - Button требует при вызове аргумент `type`, обозначающий подтип элемента. type может принимать одно из следующих значений:
+* filled_(1-3)
+* thin_(1-2)
