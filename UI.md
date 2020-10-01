@@ -43,7 +43,7 @@ button1 = UI:Button('Пример текста', 50, 150, 100, 50, 'thin_2', 14.
 BunifuButton | button | Экземпляр кнопки
 function | func | Событие при нажатии
 
-Задает событие OnClick для существующей кнопки.
+Задает событие OnClick для уже существующей кнопки.
 ```lua
 function onClick()
 	someMethod()
@@ -95,6 +95,16 @@ Panel | panel | Родительский контейнер
 Создает на инициализированной вкладке скрипта новый TextBox с указанным стандартным текстом.
 ```lua
 textbox1 = UI:TextBox('Пример текста', 14.0, 50, 150, 100, 50, 35, panel1)
+```
+---
+### _string_ GetTextBoxValue(textbox)
+Тип | Аргумент | Описание
+--- | --- | --- 
+BunifuTextBox | textbox | Экземпляр TextBox'а
+---
+Возвращает текущий текст, введенный в уже существующий TextBox.
+```lua
+textboxText = UI:GetTextBoxValue(textbox1)
 ```
 ---
 (*) - Button требует при вызове аргумент `type`, обозначающий подтип элемента. type может принимать одно из следующих значений:
