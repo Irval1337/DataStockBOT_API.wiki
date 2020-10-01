@@ -74,7 +74,7 @@ combobox1 = UI:ComboBox('Пример текста', 14.0, 50, 150, 100, 50, 35,
 Тип | Аргумент | Описание
 --- | --- | --- 
 BunifuDropdown | combobox | Экземпляр ComboBox'а
----
+
 Возвращает номер по порядку текущего выбранного элемента в уже существующем ComboBox'е (начиная с 0).
 ```lua
 selectedIndex = UI:GetComboBoxSelectedIndex(combobox1)
@@ -101,10 +101,34 @@ textbox1 = UI:TextBox('Пример текста', 14.0, 50, 150, 100, 50, 35, p
 Тип | Аргумент | Описание
 --- | --- | --- 
 BunifuTextBox | textbox | Экземпляр TextBox'а
----
+
 Возвращает текущий текст, введенный в уже существующий TextBox.
 ```lua
 textboxText = UI:GetTextBoxValue(textbox1)
+```
+---
+### _BunifuCheckBox_ CheckBox(text, size, location_x, location_y, panel)
+Тип | Аргумент | Описание
+--- | --- | --- 
+string | text | Отображаемый текст
+int | size | Размер элемента
+int | location_x | Позиция по оси X
+int | location_y | Позиция по оси Y
+Panel | panel | Родительский контейнер
+
+Создает на инициализированной вкладке скрипта новый CheckBox.
+```lua
+checkbox1 = UI:CheckBox('Пример текста', 10, 100, 50, panel1)
+```
+---
+### _bool_ GetCheckBoxChecked(checkBox)
+Тип | Аргумент | Описание
+--- | --- | --- 
+BunifuCheckBox | checkBox | Экземпляр CheckBox'а
+
+Возвращает текущее состояние уже существующего CheckBox'а.
+```lua
+checkboxChecked = UI:GetCheckBoxChecked(checkbox1)
 ```
 ---
 (*) - Button требует при вызове аргумент `type`, обозначающий подтип элемента. type может принимать одно из следующих значений:
