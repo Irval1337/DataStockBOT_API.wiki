@@ -131,6 +131,23 @@ BunifuCheckBox | checkBox | Экземпляр CheckBox'а
 checkboxChecked = UI:GetCheckBoxChecked(checkbox1)
 ```
 ---
+### _BunifuPictureBox_ PictureBox(width, height, isCircle, rounding, location_x, location_y, imageLocation, panel)
+Тип | Аргумент | Описание
+--- | --- | --- 
+int | width | Ширина
+int | height | Высота
+bool | isCircle | Является кругом
+int | rounding | Закругление углов
+int | location_x | Позиция по оси X
+int | location_y | Позиция по оси Y
+string | imageLocation | Расположение изображение
+Panel | panel | Родительский контейнер
+
+Создает на инициализированной вкладке скрипта новый PictureBox с заданным изображением.
+```lua
+picturebox1 = UI:PictureBox(50, 50, true, 45, 100, 50, 'https://mysite.com/images/sample.jpg', panel1)
+```
+---
 (*) - Button требует при вызове аргумент `type`, обозначающий подтип элемента. type может принимать одно из следующих значений:
 * filled_(1-3)
 * thin_(1-2)
