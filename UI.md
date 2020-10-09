@@ -13,9 +13,9 @@ string | text | Отображаемый текст
 float | size | Размер шрифта текста
 int | location_x | Позиция по оси X
 int | location_y | Позиция по оси Y
-Panel | panel | Родительский контейнер
+Panel | panel | Экземпляр родительского контейнера (***)
 
-Создает на инициализированной вкладке скрипта новый текстовый элемент.
+Создает внутри существующего родительского контейнера новый текстовый элемент.
 ```lua
 label1 = UI:Label('Пример текста', 14.0, 100, 50, panel1)
 ```
@@ -30,9 +30,9 @@ int | location_x | Позиция по оси X
 int | location_y | Позиция по оси Y
 string | type | Подтип кнопки (*)
 float | text_size | Размер шрифта текста
-Panel | panel | Родительский контейнер
+Panel | panel | Экземпляр родительского контейнера (***)
 
-Создает на инициализированной вкладке скрипта новую кнопку с указанным подтипом.
+Создает внутри существующего родительского контейнера новую кнопку с указанным подтипом.
 ```lua
 button1 = UI:Button('Пример текста', 50, 150, 100, 50, 'thin_2', 14.0, panel1)
 ```
@@ -62,9 +62,9 @@ int | location_x | Позиция по оси X
 int | location_y | Позиция по оси Y
 int | rounding | Закругление углов
 table | array | Массив элементов ComboBox'a
-Panel | panel | Родительский контейнер
+Panel | panel | Экземпляр родительского контейнера (***)
 
-Создает на инициализированной вкладке скрипта новый ComboBox с указанным массивом элементов.
+Создает внутри существующего родительского контейнера новый ComboBox с указанным массивом элементов.
 ```lua
 cb_items = {"a1", "b2", "c3"}
 combobox1 = UI:ComboBox('Пример текста', 14.0, 50, 150, 100, 50, 35, cb_items, panel1)
@@ -90,9 +90,9 @@ int | height | Высота
 int | location_x | Позиция по оси X
 int | location_y | Позиция по оси Y
 int | rounding | Закругление углов
-Panel | panel | Родительский контейнер
+Panel | panel | Экземпляр родительского контейнера (***)
 
-Создает на инициализированной вкладке скрипта новый TextBox с указанным стандартным текстом.
+Создает внутри существующего родительского контейнера новый TextBox с указанным стандартным текстом.
 ```lua
 textbox1 = UI:TextBox('Пример текста', 14.0, 50, 150, 100, 50, 35, panel1)
 ```
@@ -114,9 +114,9 @@ string | text | Отображаемый текст
 int | size | Размер элемента
 int | location_x | Позиция по оси X
 int | location_y | Позиция по оси Y
-Panel | panel | Родительский контейнер
+Panel | panel | Экземпляр родительского контейнера (***)
 
-Создает на инициализированной вкладке скрипта новый CheckBox.
+Создает внутри существующего родительского контейнера новый CheckBox.
 ```lua
 checkbox1 = UI:CheckBox('Пример текста', 10, 100, 50, panel1)
 ```
@@ -141,11 +141,64 @@ int | rounding | Закругление углов
 int | location_x | Позиция по оси X
 int | location_y | Позиция по оси Y
 string | imageLocation | Расположение изображение
-Panel | panel | Родительский контейнер
+Panel | panel | Экземпляр родительского контейнера (***)
 
-Создает на инициализированной вкладке скрипта новый PictureBox с заданным изображением.
+Создает внутри существующего родительского контейнера новый PictureBox с заданным изображением.
 ```lua
 picturebox1 = UI:PictureBox(50, 50, true, 45, 100, 50, 'https://mysite.com/images/sample.jpg', panel1)
+```
+---
+### _ListBox_ ListBox(items, text_size, width, height, location_x, location_y, panel)
+Тип | Аргумент | Описание
+--- | --- | --- 
+table | items | Массив элементов ListBox'а
+float | text_size | Размер шрифта текста
+int | width | Ширина
+int | height | Высота
+int | location_x | Позиция по оси X
+int | location_y | Позиция по оси Y
+Panel | panel | Экземпляр родительского контейнера (***)
+
+Создает внутри существующего родительского контейнера новый ListBox с заданным массивом элементов.
+```lua
+items = {"a1", "a2", "a3"}
+listbox1 = UI:ListBox(items, 9.0, 175, 100, 100, 50, panel1)
+```
+---
+### _bool_ GetListBoxSelectedIndex(listBox)
+Тип | Аргумент | Описание
+--- | --- | --- 
+ListBox | listBox | Экземпляр ListBox'а
+
+Возвращает номер по порядку текущего выбранного элемента в уже существующем ListBox'е (начиная с 0).
+```lua
+selectedIndex = UI:GetListBoxSelectedIndex(checkbox1)
+```
+---
+### _RichTextBox_ RichTextBox(text, text_size, width, height, location_x, location_y, panel)
+Тип | Аргумент | Описание
+--- | --- | --- 
+string | text | Текст
+float | text_size | Размер шрифта текста
+int | width | Ширина
+int | height | Высота
+int | location_x | Позиция по оси X
+int | location_y | Позиция по оси Y
+Panel | panel | Экземпляр родительского контейнера (***)
+
+Создает внутри существующего родительского контейнера новый RichTextBox с заданным текстом.
+```lua
+richtextbox1 = UI:RichTextBox('Пример текста', 14.0, 175, 100, 100, 50, panel1)
+```
+---
+### _string_ GetRichTextBoxValue(richTextBox)
+Тип | Аргумент | Описание
+--- | --- | --- 
+BunifuRichTextBox | richTextBox | Экземпляр RichTextBox'а
+
+Возвращает текущий текст, введенный в уже существующий RichTextBox.
+```lua
+richtextboxText = UI:GetRichTextBoxValue(richtextbox1)
 ```
 ---
 ### _Panel_ Panel(width, height, location_x, location_y, rounding)
@@ -157,7 +210,7 @@ int | location_x | Позиция по оси X
 int | location_y | Позиция по оси Y
 int | rounding | Закругление углов
 
-Создает на инициализированной вкладке скрипта новую Panel.
+Создает внутри существующего родительского контейнера новую Panel.
 ```lua
 picturebox1 = UI:Panel(150, 300, 100, 50, 20)
 ```
@@ -193,3 +246,5 @@ UI:Message('Тестовое сообщение', 'Заголовок окна')
 * 'Error'
 * 'Info'
 * 'Warning'
+
+(***) - В случае передачи аргументу nil value, в качестве родительского контейнера используется уже инициализированная вкладка скрипта.
